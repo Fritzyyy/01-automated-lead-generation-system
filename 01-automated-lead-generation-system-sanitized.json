@@ -1,0 +1,449 @@
+{
+  "name": "01 - Automated Lead Generation System",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e289c0f7-ac48-4deb-b6cd-b509cd39938d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b8777485-5b5b-4e04-91bc-928373315cfd",
+              "name": "Lead ID",
+              "value": "TEST-001",
+              "type": "string"
+            },
+            {
+              "id": "f9bf0476-9704-4c1e-b5a3-02548861308d",
+              "name": "Business Name",
+              "value": "Demo Dental Clinic",
+              "type": "string"
+            },
+            {
+              "id": "6f34116a-dc20-49cc-8693-2c2c47cd7ce5",
+              "name": "Category",
+              "value": "Dental Clinic",
+              "type": "string"
+            },
+            {
+              "id": "d73a3e00-a0a6-437a-958c-8a3dabc9995e",
+              "name": "Location",
+              "value": "Mandaue City",
+              "type": "string"
+            },
+            {
+              "id": "45b43a6d-e626-42e2-8827-4c1768a0eed0",
+              "name": "Website",
+              "value": "https://example.com/",
+              "type": "string"
+            },
+            {
+              "id": "cff1c36b-b156-409a-94b8-a71d73e4289d",
+              "name": "Public Email",
+              "value": "demo@example.com",
+              "type": "string"
+            },
+            {
+              "id": "e139cf51-7992-4461-a8bb-fd63ec9baf8b",
+              "name": "Phone",
+              "value": "0000000000",
+              "type": "string"
+            },
+            {
+              "id": "6b140ab5-fc94-4f82-a18d-6db22ceba25d",
+              "name": "Facebook",
+              "value": "https://facebook.com/",
+              "type": "string"
+            },
+            {
+              "id": "deb334b2-a79b-41ad-9dbd-eaa012d8a157",
+              "name": "Business Problem",
+              "value": "Needs appointment automation",
+              "type": "string"
+            },
+            {
+              "id": "7b0836a0-600b-42fa-a88f-f0fea4f46172",
+              "name": "Lead Score",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "33730746-3734-4ef4-af1e-d5247abbcb14",
+              "name": "Status",
+              "value": "New",
+              "type": "string"
+            },
+            {
+              "id": "33d9a2b0-6e28-485b-9d4b-b1043730381c",
+              "name": "Date Found",
+              "value": "={{$now.toISODate()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4e15eaa2-a59b-438b-a43b-48b2c4dbba13",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Your Google Sheets document"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Your sheet tab"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Business Name"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Public Email",
+              "displayName": "Public Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Facebook",
+              "displayName": "Facebook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Business Problem",
+              "displayName": "Business Problem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date Found",
+              "displayName": "Date Found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        -128
+      ],
+      "id": "eba6a390-9aa5-4a45-85fe-4e10cbce5053",
+      "name": "Append or update row in sheet"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "05745d64-b366-48be-a796-50c8d3cb4684",
+              "leftValue": "={{ $json[\"Lead Score\"] }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "eb2913ce-37ee-4964-807d-e807f24a13c0",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=\n{{\n\"🚀 FRITZFLOW — NEW QUALIFIED LEAD\\n\\n\" +\n\"🏢 Business: \" + $json[\"Business Name\"] + \"\\n\" +\n\"📂 Category: \" + $json[\"Category\"] + \"\\n\" +\n\"📍 Location: \" + $json[\"Location\"] + \"\\n\\n\" +\n\"💡 Identified Problem: \" + $json[\"Business Problem\"] + \"\\n\" +\n\"⭐ Lead Score: \" + $json[\"Lead Score\"] + \"/100\\n\" +\n\"📌 Status: \" + $json[\"Status\"] + \"\\n\\n\" +\n\"🌐 Website: \" + $json[\"Website\"] + \"\\n\" +\n\"📧 Email: \" + $json[\"Public Email\"] + \"\\n\" +\n\"📞 Phone: \" + $json[\"Phone\"] + \"\\n\\n\" +\n\"📅 Date Found: \" + $json[\"Date Found\"]\n}}\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        944,
+        -128
+      ],
+      "id": "1115106e-238c-4ad1-bc78-a89a4fb8a243",
+      "name": "Send a text message",
+      "webhookId": "b089be12-c9b9-4ba6-a55e-e8963633e67c"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        -144
+      ],
+      "id": "22bfeff6-85fc-4316-a6ad-f1d248f2aaca",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "content": "### PROJECT OVERVIEW\n\nThis workflow demonstrates an automated lead management and qualification process.\n\nIt processes business information, evaluates leads based on a qualification score, stores qualified leads in Google Sheets, and sends notifications through Telegram.\n\n**Tools:** n8n, Google Sheets, Telegram Bot API.\n\n**Purpose:** Reduce repetitive manual lead management tasks through workflow automation.",
+        "height": 320,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        -416
+      ],
+      "id": "de51b126-b9d7-4144-9118-49cafa6caff9",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "### LEAD QUALIFICATION\n\nThe IF node evaluates each lead based on its Lead Score.\n\n**Qualification Rule:**\n- Score of 70 or higher: Qualified Lead.\n- Score below 70: Not Qualified.\n\nQualified leads are sent to Google Sheets and trigger a Telegram notification.\n\nThis helps prioritize potentially valuable business prospects.",
+        "height": 288,
+        "width": 624
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        416,
+        144
+      ],
+      "id": "e7164faf-da6c-4e43-8a60-49f9765c8424",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "### DATA STORAGE & NOTIFICATIONS\n\n**Google Sheets Integration**\nStores qualified lead information in a structured spreadsheet for easy tracking and management.\n\n**Telegram Integration**\nAutomatically sends a notification containing the lead's business information, contact details, identified problem, and qualification score.\n\n**Benefits:**\n- Centralized lead records.\n- Faster access to qualified prospects.\n- Automated notifications.\n- Reduced repetitive administrative work.",
+        "height": 384,
+        "width": 624
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        976,
+        -528
+      ],
+      "id": "f6d8f9a1-c4c5-4052-b627-1b48bab8fe97",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Manila",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "2d91d7d1-71f9-42b4-96e7-7cd1cf3f625a",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "id": "k4THRog0q9bKOodA",
+  "tags": []
+}
